@@ -7,20 +7,27 @@ import MainLayouts from "../layouts/MainLayout";
 import ProductsPage from "../pages/ProductsPage";
 import CartScreen from "../pages/CartScreen";
 import ProtectedRoute from "./ProtectedRoute";
+import PublicRoute from "./PublicRoute";
 
 const AppRoutes = () => {
   const router = createBrowserRouter([
     {
       path: "/",
-      element: <AuthLayouts />,
+      element: <PublicRoute />,
       children: [
         {
-          index: true,
-          element: <LoginPage />,
-        },
-        {
-          path: "register",
-          element: <RegisterPage />,
+          path: "",
+          element: <AuthLayouts />,
+          children: [
+            {
+              index: true,
+              element: <LoginPage />,
+            },
+            {
+              path: "register",
+              element: <RegisterPage />,
+            },
+          ],
         },
       ],
     },
